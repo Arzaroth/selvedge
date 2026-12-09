@@ -16,8 +16,11 @@
 //! colour, so the two draw a provider alike. [`usage`] is the fourth: the
 //! records remuda writes and TokenGauge reads to tell which login spent what,
 //! and the export TokenGauge prints for remuda's usage page. [`catalog`] is
-//! what each subscription costs and weighs, and since when.
+//! what each subscription costs and weighs, and since when. [`accounts`] is
+//! how a login's account id is derived, which remuda's store files it under
+//! and TokenGauge matches the live login against.
 
+pub mod accounts;
 pub mod brands;
 pub mod catalog;
 pub mod frontend;
