@@ -124,7 +124,7 @@
           {"from": "2026-05-19", "usdMonth": 99.99, "weight": 5, "note": "5x Pro's limits in the Gemini app and Antigravity; launched at I/O 2026", "source": "https://blog.google/products-and-platforms/products/google-one/google-ai-subscriptions/", "checked": "2026-12-09"}
         ]},
         "g1-ultra-tier": {"name": "Ultra 20x", "terms": [
-          {"usdMonth": 249.99, "note": "Sold as Ultra, the only Ultra plan, with no stated multiple"},
+          {"from": "2025-05-20", "usdMonth": 249.99, "note": "Launched at I/O 2025 as the only Ultra plan, with no stated multiple", "source": "https://blog.google/products/google-one/google-ai-ultra/", "checked": "2026-12-09"},
           {"from": "2026-05-19", "usdMonth": 199.99, "weight": 20, "note": "Renamed Ultra 20x: 20x Pro's limits in the Gemini app and Antigravity", "source": "https://blog.google/products-and-platforms/products/google-one/google-ai-subscriptions/", "checked": "2026-12-09"}
         ]}
       }

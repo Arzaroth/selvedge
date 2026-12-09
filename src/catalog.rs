@@ -235,6 +235,7 @@ mod tests {
         }
         let ultra = plan("antigravity", "g1-ultra-tier").unwrap();
         assert_eq!(ultra.on("2026-05-18").unwrap().weight, None);
+        assert_eq!(ultra.on("2025-05-19"), None);
         assert_eq!(
             plan("antigravity", "g1-ultra-lite-tier")
                 .unwrap()
