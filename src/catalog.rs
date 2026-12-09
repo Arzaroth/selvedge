@@ -225,6 +225,25 @@ mod tests {
     }
 
     #[test]
+    fn the_antigravity_plans_are_keyed_by_tier_id_and_ultra_split_at_io_2026() {
+        for (id, w) in [
+            ("g1-pro-tier", 1.0),
+            ("g1-ultra-lite-tier", 5.0),
+            ("g1-ultra-tier", 20.0),
+        ] {
+            assert_eq!(weight("antigravity", id), Some(w), "{id}");
+        }
+        let ultra = plan("antigravity", "g1-ultra-tier").unwrap();
+        assert_eq!(ultra.on("2026-05-18").unwrap().weight, None);
+        assert_eq!(
+            plan("antigravity", "g1-ultra-lite-tier")
+                .unwrap()
+                .on("2026-05-18"),
+            None
+        );
+    }
+
+    #[test]
     fn a_millisecond_falls_on_its_utc_day() {
         assert_eq!(day(0), "1970-01-01");
         assert_eq!(day(-1), "1969-12-31");
