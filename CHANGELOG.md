@@ -10,6 +10,14 @@ anything breaking is two repositories.
 
 ## [Unreleased]
 
+### Added
+
+- The catalog lists Google's AI plans under `antigravity`, by the tier id
+  `loadCodeAssist` names them with: Pro (`g1-pro-tier`), Ultra 5x
+  (`g1-ultra-lite-tier`) and Ultra 20x (`g1-ultra-tier`), weighed 1, 5 and 20
+  against Pro since the I/O 2026 split. The single Ultra plan before it carries
+  its $249.99 price and no weight.
+
 ## [0.17.0] - 2026-11-18
 
 ### Added
