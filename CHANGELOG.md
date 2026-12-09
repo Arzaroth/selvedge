@@ -10,6 +10,8 @@ anything breaking is two repositories.
 
 ## [Unreleased]
 
+## [0.18.0] - 2026-12-09
+
 ### Added
 
 - The catalog lists Google's AI plans under `antigravity`, by the tier id
