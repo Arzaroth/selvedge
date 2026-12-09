@@ -10,6 +10,8 @@ anything breaking is two repositories.
 
 ## [Unreleased]
 
+## [0.19.0] - 2026-12-09
+
 ### Added
 
 - `accounts::claude` derives a Claude login's account id from its
