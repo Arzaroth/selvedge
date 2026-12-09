@@ -10,6 +10,13 @@ anything breaking is two repositories.
 
 ## [Unreleased]
 
+### Added
+
+- `accounts::claude` derives a Claude login's account id from its
+  `accountUuid` and `organizationUuid` (`<account>__<organization>`), so one
+  account holding a personal plan and a Team seat is two logins.
+  `accounts::claude_account` reads the `accountUuid` back out.
+
 ## [0.18.0] - 2026-12-09
 
 ### Added
