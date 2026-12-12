@@ -10,6 +10,29 @@ anything breaking is two repositories.
 
 ## [Unreleased]
 
+### Added
+
+- The catalog lists the X Subscription's Teams seats under `cursor` and
+  `grok` (`x_teams_premium`, `x_teams_super`, `x_teams_ultra`), weighed 4, 14
+  and 48 Plus subscriptions: a Premium seat is a Premium's own pool, Super
+  3.5x and Ultra 12x that.
+- z.ai's Team seats under `glm` (`team_standard`, `team_premium`), weighed
+  66 and 155 thousand weekly credits, the unit the individual plans are in.
+- opencode Go Teams (`go_teams`, $20 a member) and Kimi Business
+  (`business`, $600 a seat a year), priced and unweighed: neither states its
+  allowance as a multiple of a plan.
+
+### Changed
+
+- Cursor and x.ai's pricing pages now redirect to grok.com/pricing (Cursor
+  is Grok Build since 2026-11-30), so the canary watches that page, and the
+  X Subscription's weights cite it rather than third-party guides. The
+  legacy Cursor and SuperGrok plans are noted as kept until switched or
+  cancelled.
+- ChatGPT's Pro 100, 200 and 500 cite OpenAI's 2026-11-08 statement of
+  10x, 20x and 50x Plus. No weight moves.
+- Go Plus is noted as four times Go on most models rather than every one.
+
 ## [0.19.0] - 2026-12-09
 
 ### Added
