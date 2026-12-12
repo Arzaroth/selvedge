@@ -10,6 +10,8 @@ anything breaking is two repositories.
 
 ## [Unreleased]
 
+## [0.20.0] - 2026-12-13
+
 ### Added
 
 - The catalog lists the X Subscription's Teams seats under `cursor` and
@@ -337,7 +339,8 @@ anything breaking is two repositories.
 
 - The updater and the desktop payload installer, extracted from TailGauge.
 
-[Unreleased]: https://github.com/Arzaroth/selvedge/compare/v0.5.0...HEAD
+[Unreleased]: https://github.com/Arzaroth/selvedge/compare/v0.20.0...HEAD
+[0.20.0]: https://github.com/Arzaroth/selvedge/compare/v0.19.0...v0.20.0
 [0.5.0]: https://github.com/Arzaroth/selvedge/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/Arzaroth/selvedge/compare/v0.3.2...v0.4.0
 [0.3.2]: https://github.com/Arzaroth/selvedge/compare/v0.3.1...v0.3.2
