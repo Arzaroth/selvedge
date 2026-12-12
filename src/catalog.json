@@ -95,7 +95,8 @@
         "plus": {"name": "Plus", "terms": [{"usdMonth": 19, "weight": 1, "source": "https://www.kimi.ai/membership/pricing", "checked": "2026-11-03"}]},
         "pro": {"name": "Pro", "terms": [{"usdMonth": 39, "weight": 2, "source": "https://www.kimi.ai/membership/pricing", "checked": "2026-11-03"}]},
         "max": {"name": "Max", "terms": [{"usdMonth": 99, "weight": 5, "source": "https://www.kimi.ai/membership/pricing", "checked": "2026-11-03"}]},
-        "ultra": {"name": "Ultra", "terms": [{"usdMonth": 199, "weight": 10, "source": "https://www.kimi.ai/membership/pricing", "checked": "2026-11-03"}]}
+        "ultra": {"name": "Ultra", "terms": [{"usdMonth": 199, "weight": 10, "source": "https://www.kimi.ai/membership/pricing", "checked": "2026-11-03"}]},
+        "business": {"name": "Business", "terms": [{"note": "$600 per seat a year, billed annually, two seats at least; Kimi publishes no Kimi Code allowance for a seat", "source": "https://www.kimi.ai/help/kimi-business/kimi-business", "checked": "2026-12-12"}]}
       }
     },
     "glm": {
