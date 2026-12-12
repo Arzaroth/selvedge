@@ -41,16 +41,16 @@
         ]},
         "prolite": {"name": "Pro 100", "terms": [
           {"usdMonth": 100, "weight": 5, "note": "Sold as Pro 5x until 2026-09-30", "source": "https://claudemax.shop/en/blog/chatgpt-pro-renamed-standard-and-more", "checked": "2026-11-03"},
-          {"from": "2026-10-29", "usdMonth": 100, "weight": 10, "note": "Every Pro tier doubled", "source": "https://x.com/thsottiaux/status/2115850175868727621", "checked": "2026-11-03"}
+          {"from": "2026-10-29", "usdMonth": 100, "weight": 10, "note": "Every Pro tier doubled on 2026-10-29 (x.com/thsottiaux/status/2115850175868727621); 10x Plus, no 5-hour limit", "source": "https://x.com/thsottiaux/status/2119296267545419987", "checked": "2026-12-12"}
         ]},
         "pro": {"name": "Pro 200", "terms": [
           {"usdMonth": 200, "weight": 20, "note": "Sold as Pro 20x until 2026-09-30", "source": "https://claudemax.shop/en/blog/chatgpt-pro-renamed-standard-and-more", "checked": "2026-11-03"},
           {"from": "2026-09-30", "usdMonth": 200, "weight": 10, "note": "Reopened at half the old allowance for new subscribers; existing ones kept 20x until 2026-10-29", "source": "https://x.com/thsottiaux/status/2104823812042940713", "checked": "2026-11-03"},
-          {"from": "2026-10-29", "usdMonth": 200, "weight": 20, "note": "Every Pro tier doubled, and the reduction for existing subscribers dropped", "source": "https://x.com/thsottiaux/status/2115850175868727621", "checked": "2026-11-03"}
+          {"from": "2026-10-29", "usdMonth": 200, "weight": 20, "note": "Every Pro tier doubled on 2026-10-29 and the reduction for existing subscribers dropped (x.com/thsottiaux/status/2115850175868727621); 20x Plus, no 5-hour limit", "source": "https://x.com/thsottiaux/status/2119296267545419987", "checked": "2026-12-12"}
         ]},
         "promax": {"name": "Pro 500", "terms": [
           {"from": "2026-09-29", "usdMonth": 500, "weight": 25, "note": "Launched at DevDay", "source": "https://claudemax.shop/en/blog/chatgpt-pro-renamed-standard-and-more", "checked": "2026-11-03"},
-          {"from": "2026-10-29", "usdMonth": 500, "weight": 50, "note": "Every Pro tier doubled", "source": "https://x.com/thsottiaux/status/2115850175868727621", "checked": "2026-11-03"}
+          {"from": "2026-10-29", "usdMonth": 500, "weight": 50, "note": "Every Pro tier doubled on 2026-10-29 (x.com/thsottiaux/status/2115850175868727621); 50x Plus, no 5-hour limit, ultrafast", "source": "https://x.com/thsottiaux/status/2119296267545419987", "checked": "2026-12-12"}
         ]}
       }
     },
