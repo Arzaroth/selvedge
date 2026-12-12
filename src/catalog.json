@@ -98,7 +98,9 @@
       "plans": {
         "lite": {"name": "Lite", "terms": [{"usdMonth": 18, "weight": 10, "note": "10,000 credits a week", "source": "https://z.ai/subscribe", "checked": "2026-11-03"}]},
         "pro": {"name": "Pro", "terms": [{"usdMonth": 80, "weight": 60, "note": "6x Lite", "source": "https://z.ai/subscribe", "checked": "2026-11-03"}]},
-        "max": {"name": "Max", "terms": [{"usdMonth": 168, "weight": 140, "note": "14x Lite", "source": "https://z.ai/subscribe", "checked": "2026-11-03"}]}
+        "max": {"name": "Max", "terms": [{"usdMonth": 168, "weight": 140, "note": "14x Lite", "source": "https://z.ai/subscribe", "checked": "2026-11-03"}]},
+        "team_standard": {"name": "Team Standard", "terms": [{"usdMonth": 88, "weight": 66, "note": "Per seat, 66,000 credits a week; z.ai names it tier PRO, as the individual Pro", "source": "https://docs.z.ai/devpack/teamplan", "checked": "2026-12-12"}]},
+        "team_premium": {"name": "Team Premium", "terms": [{"usdMonth": 188, "weight": 155, "note": "Per seat, 155,000 credits a week; z.ai names it tier MAX, as the individual Max", "source": "https://docs.z.ai/devpack/teamplan", "checked": "2026-12-12"}]}
       }
     },
     "opencode": {
@@ -109,7 +111,10 @@
           {"usdMonth": 10, "weight": 1, "source": "https://opencode.ai/console/go", "checked": "2026-11-03"}
         ]},
         "go_plus": {"name": "Go Plus", "terms": [
-          {"usdMonth": 40, "weight": 4, "note": "Four times Go's limits on every model", "source": "https://opencode.ai/console/go", "checked": "2026-11-03"}
+          {"usdMonth": 40, "weight": 4, "note": "Four times Go's limits on most models, two to three times on a few", "source": "https://opencode.ai/console/go", "checked": "2026-12-12"}
+        ]},
+        "go_teams": {"name": "Go Teams", "terms": [
+          {"usdMonth": 20, "note": "Per member, plus VAT. Each member's own limits are Go's plus $5 a month on every model, about 1.33x on most and 1.08x on others, so no one multiple", "source": "https://opencode.ai/docs/console/go/", "checked": "2026-12-12"}
         ]}
       }
     },
