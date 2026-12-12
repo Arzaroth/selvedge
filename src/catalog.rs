@@ -225,6 +225,46 @@ mod tests {
     }
 
     #[test]
+    fn an_x_subscription_teams_seat_weighs_in_plus_subscriptions() {
+        for provider in ["cursor", "grok"] {
+            for (id, w) in [
+                ("x_teams_premium", 4.0),
+                ("x_teams_super", 14.0),
+                ("x_teams_ultra", 48.0),
+            ] {
+                let p = plan(provider, id).unwrap();
+                assert_eq!(p.unit.as_deref(), Some("x_plus"), "{provider}/{id}");
+                assert_eq!(weight(provider, id), Some(w), "{provider}/{id}");
+            }
+        }
+    }
+
+    #[test]
+    fn a_team_seat_sold_in_the_individual_unit_weighs_in_it() {
+        assert_eq!(catalog().providers["glm"].unit, "thousand weekly credits");
+        for (id, w) in [("team_standard", 66.0), ("team_premium", 155.0)] {
+            assert_eq!(plan("glm", id).unwrap().unit, None, "{id}");
+            assert_eq!(weight("glm", id), Some(w), "{id}");
+        }
+    }
+
+    #[test]
+    fn a_seat_with_no_stated_allowance_is_priced_and_unweighed() {
+        assert_eq!(weight("opencode", "go_teams"), None);
+        assert_eq!(
+            plan("opencode", "go_teams")
+                .unwrap()
+                .current()
+                .unwrap()
+                .usd_month,
+            Some(20.0)
+        );
+        assert_eq!(weight("kimi", "business"), None);
+        let business = plan("kimi", "business").unwrap().current().unwrap();
+        assert_eq!(business.usd_month, None);
+    }
+
+    #[test]
     fn the_antigravity_plans_are_keyed_by_tier_id_and_ultra_split_at_io_2026() {
         for (id, w) in [
             ("g1-pro-tier", 1.0),
