@@ -241,8 +241,11 @@ mod tests {
 
     #[test]
     fn a_team_seat_sold_in_the_individual_unit_weighs_in_it() {
-        assert_eq!(weight("glm", "team_standard"), Some(66.0));
-        assert_eq!(weight("glm", "team_premium"), Some(155.0));
+        assert_eq!(catalog().providers["glm"].unit, "thousand weekly credits");
+        for (id, w) in [("team_standard", 66.0), ("team_premium", 155.0)] {
+            assert_eq!(plan("glm", id).unwrap().unit, None, "{id}");
+            assert_eq!(weight("glm", id), Some(w), "{id}");
+        }
     }
 
     #[test]
@@ -257,7 +260,8 @@ mod tests {
             Some(20.0)
         );
         assert_eq!(weight("kimi", "business"), None);
-        assert!(plan("kimi", "business").is_some());
+        let business = plan("kimi", "business").unwrap().current().unwrap();
+        assert_eq!(business.usd_month, None);
     }
 
     #[test]
