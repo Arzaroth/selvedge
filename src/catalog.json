@@ -58,28 +58,34 @@
       "unit": "pro",
       "pricing": {"url": "https://grok.com/pricing", "rendered": "server", "figures": [0, 8, 30, 100, 200]},
       "plans": {
-        "pro": {"name": "Pro", "terms": [{"usdMonth": 20, "weight": 1, "note": "Legacy since 2026-10-12: kept by existing subscribers", "source": "https://www.nocode.mba/articles/cursor-pricing", "checked": "2026-11-03"}]},
+        "pro": {"name": "Pro", "terms": [{"usdMonth": 20, "weight": 1, "note": "Legacy since 2026-10-12, kept until switched or cancelled", "source": "https://www.nocode.mba/articles/cursor-pricing", "checked": "2026-11-03"}]},
         "pro_student": {"name": "Pro (student)", "terms": [{"weight": 1}]},
-        "pro_plus": {"name": "Pro+", "terms": [{"usdMonth": 60, "weight": 3, "note": "Sold as 3x Pro's Agent limits; legacy since 2026-10-12", "source": "https://www.nocode.mba/articles/cursor-pricing", "checked": "2026-11-03"}]},
-        "ultra": {"name": "Ultra", "terms": [{"usdMonth": 200, "weight": 20, "note": "Sold as 20x Pro's Agent limits; legacy since 2026-10-12, not the X Subscription's Ultra", "source": "https://www.nocode.mba/articles/cursor-pricing", "checked": "2026-11-03"}]},
-        "x_plus": {"name": "Plus", "unit": "x_plus", "terms": [{"from": "2026-10-12", "usdMonth": 8, "weight": 1, "note": "The X Subscription, usage shared with Grok", "source": "https://www.nxcode.io/resources/news/cursor-ai-pricing-plans-guide-2026", "checked": "2026-11-03"}]},
-        "x_premium": {"name": "Premium", "unit": "x_plus", "terms": [{"from": "2026-10-12", "usdMonth": 30, "weight": 4, "source": "https://www.nxcode.io/resources/news/cursor-ai-pricing-plans-guide-2026", "checked": "2026-11-03"}]},
-        "x_super": {"name": "Super", "unit": "x_plus", "terms": [{"from": "2026-10-12", "usdMonth": 100, "weight": 15, "source": "https://www.nxcode.io/resources/news/cursor-ai-pricing-plans-guide-2026", "checked": "2026-11-03"}]},
-        "x_ultra": {"name": "Ultra", "unit": "x_plus", "terms": [{"from": "2026-10-12", "usdMonth": 200, "weight": 50, "source": "https://www.nxcode.io/resources/news/cursor-ai-pricing-plans-guide-2026", "checked": "2026-11-03"}]}
+        "pro_plus": {"name": "Pro+", "terms": [{"usdMonth": 60, "weight": 3, "note": "Sold as 3x Pro's Agent limits; legacy since 2026-10-12, kept until switched or cancelled", "source": "https://www.nocode.mba/articles/cursor-pricing", "checked": "2026-11-03"}]},
+        "ultra": {"name": "Ultra", "terms": [{"usdMonth": 200, "weight": 20, "note": "Sold as 20x Pro's Agent limits; legacy since 2026-10-12, kept until switched or cancelled, not the X Subscription's Ultra", "source": "https://www.nocode.mba/articles/cursor-pricing", "checked": "2026-11-03"}]},
+        "x_plus": {"name": "Plus", "unit": "x_plus", "terms": [{"from": "2026-10-12", "usdMonth": 8, "weight": 1, "note": "The X Subscription, usage shared with Grok; Cursor is Grok Build since 2026-11-30", "source": "https://grok.com/pricing", "checked": "2026-12-12"}]},
+        "x_premium": {"name": "Premium", "unit": "x_plus", "terms": [{"from": "2026-10-12", "usdMonth": 30, "weight": 4, "note": "4x Plus", "source": "https://grok.com/pricing", "checked": "2026-12-12"}]},
+        "x_super": {"name": "Super", "unit": "x_plus", "terms": [{"from": "2026-10-12", "usdMonth": 100, "weight": 15, "note": "15x Plus", "source": "https://grok.com/pricing", "checked": "2026-12-12"}]},
+        "x_ultra": {"name": "Ultra", "unit": "x_plus", "terms": [{"from": "2026-10-12", "usdMonth": 200, "weight": 50, "note": "50x Plus", "source": "https://grok.com/pricing", "checked": "2026-12-12"}]},
+        "x_teams_premium": {"name": "Teams Premium", "unit": "x_plus", "terms": [{"from": "2026-10-12", "usdMonth": 30, "weight": 4, "note": "Per seat, an individual pool as a Premium subscription's", "source": "https://grok.com/pricing", "checked": "2026-12-12"}]},
+        "x_teams_super": {"name": "Teams Super", "unit": "x_plus", "terms": [{"from": "2026-10-12", "usdMonth": 100, "weight": 14, "note": "Per seat, 3.5x a Premium seat", "source": "https://grok.com/pricing", "checked": "2026-12-12"}]},
+        "x_teams_ultra": {"name": "Teams Ultra", "unit": "x_plus", "terms": [{"from": "2026-10-12", "usdMonth": 200, "weight": 48, "note": "Per seat, 12x a Premium seat", "source": "https://grok.com/pricing", "checked": "2026-12-12"}]}
       }
     },
     "grok": {
       "unit": "price",
       "pricing": {"url": "https://grok.com/pricing", "rendered": "server", "figures": [0, 8, 30, 100, 200]},
       "plans": {
-        "supergrok_lite": {"name": "SuperGrok Lite", "terms": [{"usdMonth": 10, "weight": 1, "note": "Weighed by price per $10; legacy since 2026-10-12", "source": "https://felloai.com/grok-pricing/", "checked": "2026-11-03"}]},
-        "supergrok": {"name": "SuperGrok", "terms": [{"usdMonth": 30, "weight": 3, "note": "Weighed by price per $10: xAI sold no multiple; legacy since 2026-10-12", "source": "https://felloai.com/grok-pricing/", "checked": "2026-11-03"}]},
-        "supergrok_plus": {"name": "SuperGrok Plus", "terms": [{"usdMonth": 100, "weight": 10, "note": "Weighed by price per $10; legacy since 2026-10-12", "source": "https://felloai.com/grok-pricing/", "checked": "2026-11-03"}]},
-        "supergrok_heavy": {"name": "SuperGrok Heavy", "terms": [{"usdMonth": 300, "weight": 30, "note": "Weighed by price per $10; legacy since 2026-10-12", "source": "https://felloai.com/grok-pricing/", "checked": "2026-11-03"}]},
-        "x_plus": {"name": "Plus", "unit": "x_plus", "terms": [{"from": "2026-10-12", "usdMonth": 8, "weight": 1, "note": "The X Subscription, usage shared with Cursor", "source": "https://felloai.com/grok-pricing/", "checked": "2026-11-03"}]},
-        "x_premium": {"name": "Premium", "unit": "x_plus", "terms": [{"from": "2026-10-12", "usdMonth": 30, "weight": 4, "source": "https://felloai.com/grok-pricing/", "checked": "2026-11-03"}]},
-        "x_super": {"name": "Super", "unit": "x_plus", "terms": [{"from": "2026-10-12", "usdMonth": 100, "weight": 15, "source": "https://felloai.com/grok-pricing/", "checked": "2026-11-03"}]},
-        "x_ultra": {"name": "Ultra", "unit": "x_plus", "terms": [{"from": "2026-10-12", "usdMonth": 200, "weight": 50, "source": "https://felloai.com/grok-pricing/", "checked": "2026-11-03"}]}
+        "supergrok_lite": {"name": "SuperGrok Lite", "terms": [{"usdMonth": 10, "weight": 1, "note": "Weighed by price per $10; legacy since 2026-10-12, kept until switched or cancelled", "source": "https://felloai.com/grok-pricing/", "checked": "2026-11-03"}]},
+        "supergrok": {"name": "SuperGrok", "terms": [{"usdMonth": 30, "weight": 3, "note": "Weighed by price per $10: xAI sold no multiple; legacy since 2026-10-12, kept until switched or cancelled", "source": "https://felloai.com/grok-pricing/", "checked": "2026-11-03"}]},
+        "supergrok_plus": {"name": "SuperGrok Plus", "terms": [{"usdMonth": 100, "weight": 10, "note": "Weighed by price per $10; legacy since 2026-10-12, kept until switched or cancelled", "source": "https://felloai.com/grok-pricing/", "checked": "2026-11-03"}]},
+        "supergrok_heavy": {"name": "SuperGrok Heavy", "terms": [{"usdMonth": 300, "weight": 30, "note": "Weighed by price per $10; legacy since 2026-10-12, kept until switched or cancelled", "source": "https://felloai.com/grok-pricing/", "checked": "2026-11-03"}]},
+        "x_plus": {"name": "Plus", "unit": "x_plus", "terms": [{"from": "2026-10-12", "usdMonth": 8, "weight": 1, "note": "The X Subscription, usage shared with Grok Build (Cursor until 2026-11-30)", "source": "https://grok.com/pricing", "checked": "2026-12-12"}]},
+        "x_premium": {"name": "Premium", "unit": "x_plus", "terms": [{"from": "2026-10-12", "usdMonth": 30, "weight": 4, "note": "4x Plus", "source": "https://grok.com/pricing", "checked": "2026-12-12"}]},
+        "x_super": {"name": "Super", "unit": "x_plus", "terms": [{"from": "2026-10-12", "usdMonth": 100, "weight": 15, "note": "15x Plus", "source": "https://grok.com/pricing", "checked": "2026-12-12"}]},
+        "x_ultra": {"name": "Ultra", "unit": "x_plus", "terms": [{"from": "2026-10-12", "usdMonth": 200, "weight": 50, "note": "50x Plus", "source": "https://grok.com/pricing", "checked": "2026-12-12"}]},
+        "x_teams_premium": {"name": "Teams Premium", "unit": "x_plus", "terms": [{"from": "2026-10-12", "usdMonth": 30, "weight": 4, "note": "Per seat, an individual pool as a Premium subscription's", "source": "https://grok.com/pricing", "checked": "2026-12-12"}]},
+        "x_teams_super": {"name": "Teams Super", "unit": "x_plus", "terms": [{"from": "2026-10-12", "usdMonth": 100, "weight": 14, "note": "Per seat, 3.5x a Premium seat", "source": "https://grok.com/pricing", "checked": "2026-12-12"}]},
+        "x_teams_ultra": {"name": "Teams Ultra", "unit": "x_plus", "terms": [{"from": "2026-10-12", "usdMonth": 200, "weight": 48, "note": "Per seat, 12x a Premium seat", "source": "https://grok.com/pricing", "checked": "2026-12-12"}]}
       }
     },
     "kimi": {
