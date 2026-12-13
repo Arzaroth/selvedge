@@ -9,6 +9,8 @@ a tag its callers move onto deliberately. TailGauge, TokenGauge, remuda and wyrm
 
 ## [Unreleased]
 
+## [0.21.0] - 2026-12-13
+
 ### Removed
 
 - AI provider data and usage formats now live in Inferfolio. Replace the
