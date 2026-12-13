@@ -9,27 +9,12 @@
 //! Everything here is machinery. What differs between the two - the binary's
 //! name, the repository its releases come from, the frontends it ships - is
 //! declared by the caller in a [`Project`] and handed back in.
-//!
-//! [`plans`] is the other thing they share and is not about updating: adding
-//! several subscriptions at one vendor up into one meter, which TokenGauge
-//! and remuda both draw. [`brands`] is the third: each provider's mark and
-//! colour, so the two draw a provider alike. [`usage`] is the fourth: the
-//! records remuda writes and TokenGauge reads to tell which login spent what,
-//! and the export TokenGauge prints for remuda's usage page. [`catalog`] is
-//! what each subscription costs and weighs, and since when. [`accounts`] is
-//! how a login's account id is derived, which remuda's store files it under
-//! and TokenGauge matches the live login against.
 
-pub mod accounts;
-pub mod brands;
-pub mod catalog;
 pub mod frontend;
-pub mod plans;
 pub mod proc;
 pub mod state;
 #[cfg(feature = "updater")]
 pub mod update;
-pub mod usage;
 
 pub use frontend::{Frontend, Restart, VersionSource};
 pub use proc::which;

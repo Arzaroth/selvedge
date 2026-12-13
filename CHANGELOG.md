@@ -5,10 +5,16 @@ All notable changes to this project are documented here. The format follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 This crate is consumed as a git dependency pinned by tag, so a release here is
-a tag its callers move onto deliberately. TokenGauge and TailGauge both pin it;
-anything breaking is two repositories.
+a tag its callers move onto deliberately. TailGauge, TokenGauge, remuda and wyrmyon use the infrastructure here.
 
 ## [Unreleased]
+
+### Removed
+
+- AI provider data and usage formats now live in Inferfolio. Replace the
+  `selvedge::` prefix with `inferfolio::` for `accounts`, `brands`, `catalog`,
+  `plans` and `usage`. Provider assets and the pricing canary moved with them.
+  The updater, desktop installer, cached state and process helpers are unchanged.
 
 ## [0.20.0] - 2026-12-13
 
