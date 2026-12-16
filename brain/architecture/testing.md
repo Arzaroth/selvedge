@@ -4,7 +4,8 @@
 
 Run `mise run check` during development. Run `mise run gate` on committed
 changes after fetching the target branch. If `origin/HEAD` is missing or points to the wrong target,
-set `BASE_REF` to a fetched ref that shares history with the branch, for example
+set `BASE_REF` to the remote-tracking ref for the PR target branch. For a PR
+that targets `master` on `origin`, run
 `BASE_REF=origin/master mise run gate`. Run the default and feature-free suites. Clippy also checks updater without the default TLS provider. Leave Windows and macOS checks to the respective CI hosts. Linux CI enforces at least 88% Rust line coverage across the workspace. Raise the floor toward 98% as coverage improves.
 
 PRs check mapped contracts and compare security findings with the merge base.
