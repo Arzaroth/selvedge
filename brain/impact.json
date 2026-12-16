@@ -1,0 +1,11 @@
+{
+  "brain/architecture/installation.md": [
+    "src/lib.rs",
+    "src/frontend.rs",
+    "src/proc.rs"
+  ],
+  "brain/features/updates.md": [
+    "src/update.rs",
+    "src/state.rs"
+  ]
+}
