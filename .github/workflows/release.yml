@@ -26,7 +26,7 @@ jobs:
       - name: Install Rust
         uses: dtolnay/rust-toolchain@4be7066ada62dd38de10e7b70166bc74ed198c30 # stable
         with:
-          toolchain: stable
+          toolchain: 1.100.1
 
       # A library is consumed by tag, so the tag is the artifact and there is
       # nothing to upload. What can still go wrong is a tag whose Cargo.toml
