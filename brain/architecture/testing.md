@@ -11,9 +11,12 @@ If mapped files change after a `Brain-unchanged` explanation, review the page
 again. Update it or record a fresh explanation for the final changes.
 
 Repository checks run the proposed workflow, [scanner](../../.repo/security.py)
-and [Semgrep rules](../../.repo/semgrep.yml). Review those changes separately
-before merging. A green run alone cannot verify compliance with a protected
-policy outside the PR.
+and [Semgrep rules](../../.repo/semgrep.yml). Before merging, check CI and
+`OCR / baseline` on the same commit. The private reviewer checks the workflow,
+[launcher](../../.repo/scan), scanner, documentation validator and rules
+against independently approved Git objects and file modes. If the status
+is missing, verify the policy independently. For intended changes, review the
+shared template and update the private pins before publishing the branch.
 
 `mise run audit` checks the full history for secrets and the current tree for
 security issues. It also lists source changes since each mapped page was edited.
