@@ -8,6 +8,10 @@ set `BASE_REF` to the remote-tracking ref for the PR target branch. For a PR
 that targets `master` on `origin`, run
 `BASE_REF=origin/master mise run gate`. Run the default and feature-free suites. Clippy also checks updater without the default TLS provider. Leave Windows and macOS checks to the respective CI hosts. Linux CI enforces at least 88% Rust line coverage across the workspace. Raise the floor toward 98% as coverage improves.
 
+The gate fails if the branch has no commits beyond the comparison base.
+On a fork, fetch the upstream target and set `BASE_REF` to that ref.
+For a full scan without a branch diff, use `mise run audit`.
+
 PRs check mapped contracts and compare security findings with the merge base.
 If mapped files change after a `Brain-unchanged` explanation, review the page
 again. Update it or record a fresh explanation for the final changes.
