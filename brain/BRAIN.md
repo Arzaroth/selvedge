@@ -6,3 +6,4 @@
 | Who may replace the files? | [Updates](features/updates.md) |
 | Which features should I enable? | [Feature selection](../README.md#features) |
 | How are release tags checked? | [Release workflow](../.github/workflows/release.yml) |
+| How do I verify a branch? | [Testing](architecture/testing.md) |

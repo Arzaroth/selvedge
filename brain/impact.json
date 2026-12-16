@@ -7,5 +7,10 @@
   "brain/features/updates.md": [
     "src/update.rs",
     "src/state.rs"
+  ],
+  "brain/architecture/testing.md": [
+    ".github/workflows/ci.yml",
+    ".repo/coverage",
+    ".repo/test"
   ]
 }
