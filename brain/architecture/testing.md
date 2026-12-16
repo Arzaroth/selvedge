@@ -7,6 +7,14 @@ changes after fetching the target branch. Set `BASE_REF` for a non-default
 target. Run the default and feature-free suites. Clippy also checks updater without the default TLS provider. Leave Windows and macOS checks to the respective CI hosts. Linux CI enforces at least 88% Rust line coverage across the workspace. Raise the floor toward 98% as coverage improves.
 
 PRs check mapped contracts and compare security findings with the merge base.
+If mapped files change after a `Brain-unchanged` explanation, review the page
+again. Update it or record a fresh explanation for the final changes.
+
+Repository checks run the proposed workflow, [scanner](../../.repo/security.py)
+and [Semgrep rules](../../.repo/semgrep.yml). Review those changes separately
+before merging. A green run alone cannot verify compliance with a protected
+policy outside the PR.
+
 `mise run audit` checks the full history for secrets and the current tree for
 security issues. It also lists source changes since each mapped page was edited.
 Review those candidates against the tests before changing the documentation.
