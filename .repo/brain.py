@@ -3,6 +3,7 @@ import fnmatch
 import json
 import posixpath
 import re
+import string
 import subprocess
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
@@ -15,17 +16,30 @@ def git(*args):
 LINK_END = re.compile(r"""(?:\s+(?:"[^"]*"|'[^']*'|\([^()]*\)))?\s*\)""")
 
 
+def unescape(text):
+    return re.sub(r"\\([" + re.escape(string.punctuation) + r" ])", r"\1", text)
+
+
 def destinations(line):
     cursor = 0
-    for match in re.finditer(r"\]\(\s*", line):
+    labels = 0
+    for match in re.finditer(r"\\.|\[|\](?:\(\s*)?", line):
         if match.start() < cursor:
+            continue
+        if match[0] == "[":
+            labels += 1
+            continue
+        if not match[0].startswith("]") or not labels:
+            continue
+        labels -= 1
+        if match[0] == "]":
             continue
         start = match.end()
         if line[start:start + 1] == "<":
             end = line.find(">", start)
             if end != -1 and "\n" not in line[start:end] and (tail := LINK_END.match(line, end + 1)):
                 cursor = tail.end()
-                yield match.start(), cursor, line[start+1:end]
+                yield match.start(), cursor, unescape(line[start+1:end])
             continue
         depth = 0
         escaped = False
@@ -42,37 +56,90 @@ def destinations(line):
             elif ch == ")" or ch.isspace():
                 if not depth and (tail := LINK_END.match(line, index)):
                     cursor = tail.end()
-                    yield match.start(), cursor, re.sub(r"\\([() ])", r"\1", line[start:index])
+                    yield match.start(), cursor, unescape(line[start:index])
                 break
+
+
+CODE_SPAN = re.compile(r"(?<![\\`])(?:\\\\)*(`+)(?!`).*?(?<!`)\1(?!`)", re.S)
+
+
+def protect_comment_examples(text):
+    if "<!--" not in text:
+        return text
+    parts = re.split(r"(^[ \t]*\n|^ {0,3}(?:`{3,}|~{3,}|#{1,6}\s|[-*+]\s).*$)", text, flags=re.M)
+    return "".join(CODE_SPAN.sub(lambda m: m[0].replace("<!--", "&lt;!--"), part) for part in parts)
 
 
 def prose(text):
     fence = None
-    for number, line in enumerate(text.splitlines(), 1):
-        if fence:
-            if re.fullmatch(r" {0,3}" + fence + fence[0] + r"*\s*", line):
+    comment = False
+    list_indent = 0
+    paragraph = False
+    for number, line in enumerate(protect_comment_examples(text).splitlines(), 1):
+        indent = len(line[:len(line) - len(line.lstrip())].expandtabs(4))
+        if fence and (not line.strip() or indent >= list_indent):
+            if re.fullmatch(r" {0,3}" + fence + fence[0] + r"*\s*", line.expandtabs(4)[list_indent:]):
                 fence = None
             continue
-        if match := re.match(r" {0,3}(`{3,}|~{3,})", line):
-            if match[1][0] != "`" or "`" not in line[match.end():]:
+        fence = None
+        if not comment and line.strip() and indent < list_indent:
+            list_indent = 0
+        if not comment and not paragraph and line.strip() and indent >= list_indent + 4:
+            continue
+        if not comment and (item := re.match(r" {0,3}(?:[-+*]|[0-9]+[.)])[ \t]+", line)):
+            list_indent = len(item[0].expandtabs(4))
+        content = line.expandtabs(4)[list_indent:]
+        if not comment and (match := re.match(r" {0,3}(`{3,}|~{3,})", content)):
+            if match[1][0] != "`" or "`" not in content[match.end():]:
                 fence = match[1]
+                paragraph = False
                 continue
+        visible = []
+        cursor = 0
+        while cursor < len(line):
+            if comment:
+                end = line.find("-->", cursor)
+                if end < 0:
+                    break
+                comment = False
+                cursor = end + 3
+            else:
+                start = line.find("<!--", cursor)
+                if start < 0:
+                    visible.append(line[cursor:])
+                    break
+                prefix = line[cursor:start]
+                escaped = (len(prefix) - len(prefix.rstrip("\\"))) % 2
+                visible.append(prefix + ("<!--" if escaped else " "))
+                comment = not escaped
+                cursor = start + 4
+        line = "".join(visible)
+        paragraph = bool(line.strip()) and not re.match(r" {0,3}#{1,6}(?:\s|$)", line)
         yield number, line
 
 
 def blocks(text):
     block = []
     start = 0
+    quote_depth = 0
     for number, line in prose(text):
+        depth = 0
+        while quote := re.match(r" {0,3}>[ \t]?", line):
+            line = line[quote.end():]
+            depth += 1
+        new_quote = depth != quote_depth
+        quote_depth = depth
+        item = re.match(r"^ {0,3}(?:[-+*]|[0-9]+[.)])(?:[ \t]+|$)", line)
+        if item:
+            line = line[item.end():]
         if re.fullmatch(r" {0,3}(?:=+|-+|(?:-[ \t]*){3,}|(?:\*[ \t]*){3,}|(?:_[ \t]*){3,})\s*", line):
             continue
-        if not line.strip() or number != start + len(block) or re.match(
-            r"^ {0,3}(?:[-+*]|[0-9]+[.)]|#{1,6})(?:\s|$)", line
-        ):
+        heading = re.match(r"^ {0,3}#{1,6}(?:\s|$)", line)
+        if not line.strip() or number != start + len(block) or new_quote or item or heading:
             if block:
                 yield start, "\n".join(block)
                 block = []
-        if re.match(r"^ {0,3}#{1,6}(?:\s|$)", line):
+        if heading:
             yield number, line
         elif line.strip():
             if not block:
@@ -84,7 +151,7 @@ def blocks(text):
 
 DEFINITION = re.compile(
     r"""^ {0,3}\[([^\[\]\n]+)\]:[ \t]*(?:\n[ \t]*)?(?:<([^<>\n]+)>|([^\s<>]+))"""
-    r"""(?:[ \t]+(?:"[^"\n]*"|'[^'\n]*'|\([^()\n]*\)))?[ \t]*$""", re.M,
+    r"""(?:(?:[ \t]+|[ \t]*\n[ \t]*)(?:"[^"]*"|'[^']*'|\([^()]*\)))?[ \t]*$""", re.M,
 )
 REFERENCE = re.compile(r"(?<!\\)\[([^\[\]\n]+)\](?:\[([^\[\]\n]*)\]|(?![(\[]))")
 
@@ -93,19 +160,35 @@ def label(text):
     return " ".join(text.split()).casefold()
 
 
-def link_targets(text):
+def mask_code(body):
+    def mask(match):
+        return "\0" + match[0].encode().hex() + "\n" * match[0].count("\n")
+
+    if "`" not in body:
+        return body
+    protected = list(body)
+    for start, end, _ in destinations(body):
+        protected[start:end] = body[start:end].replace("`", "\0")
+    cursor = 0
+    parts = []
+    for match in CODE_SPAN.finditer("".join(protected)):
+        parts.extend((body[cursor:match.start()], mask(match)))
+        cursor = match.end()
+    return "".join(parts) + body[cursor:]
+
+
+def link_targets(text, definition_lines=None):
     definitions = {}
     sections = []
     for number, body in blocks(text):
-        body = re.sub(
-            r"(?<![\\`])(`+)(?!`).*?(?<!`)\1(?!`)",
-            lambda m: "\0" + m[0].encode().hex() + "\n" * m[0].count("\n"), body, flags=re.S,
-        )
         offset = 0
         while match := DEFINITION.match(body, offset):
-            definitions.setdefault(label(match[1]), match[2] or match[3])
+            definitions.setdefault(label(mask_code(match[1])), unescape(match[2] or match[3]))
             offset = match.end() + 1
-        sections.append((number + body.count("\n", 0, offset), body[offset:]))
+        first = number + body.count("\n", 0, offset)
+        if definition_lines is not None and offset:
+            definition_lines.update(range(number, number + len(body[:offset].splitlines())))
+        sections.append((first, mask_code(body[offset:])))
     for number, body in sections:
         references = []
         cursor = 0
@@ -124,21 +207,21 @@ def link_targets(text):
                     yield number + body.count("\n", 0, match.start()), target
 
 
-def links(path, text):
-    for number, target in link_targets(text):
+def links(path, text, definition_lines=None):
+    for number, target in link_targets(text, definition_lines):
         try:
             url = urlsplit(target)
         except ValueError:
             yield number, f"invalid URL {target}"
             continue
         if not url.scheme and not url.netloc and url.path:
-            target = posixpath.join(posixpath.dirname(path), unquote(url.path))
-            if not posixpath.isabs(target):
-                try:
-                    target = Path(target).resolve().relative_to(Path.cwd()).as_posix()
-                except (ValueError, OSError, RuntimeError):
-                    yield number, f"invalid local target {target}"
-                    continue
+            raw = unquote(url.path)
+            target = raw.lstrip("/") if raw.startswith("/") else posixpath.join(posixpath.dirname(path), raw)
+            try:
+                target = Path(target).resolve().relative_to(Path.cwd()).as_posix()
+            except (ValueError, OSError, RuntimeError):
+                yield number, f"invalid local target {target}"
+                continue
             yield number, target
 
 
@@ -156,16 +239,18 @@ def validate(files, mapping):
             continue
         text = Path(path).read_text()
         graph[path] = set()
-        targets = list(links(path, text))
+        definition_lines = set()
+        targets = list(links(path, text, definition_lines))
         for number, target in targets:
             if target not in files and target not in dirs:
                 errors.append(f"{path}:{number} missing {target}")
             graph[path].add(target)
         if path.startswith(("brain/architecture/", "brain/features/")) and not path.endswith("/index.md"):
-            visible = dict(prose(text))
+            visible = {n: "    " + line if n in definition_lines else line for n, line in prose(text)}
             body = "\n".join(visible.get(i, "") for i in range(1, len(text.splitlines()) + 1))
-            prefix, _, sources = body.partition("\n## Sources\n")
-            heading = prefix.count("\n") + 2
+            section = re.search(r"^ {0,3}##[ \t]+Sources(?:[ \t]+#+)?[ \t]*$", body, re.M)
+            heading = body.count("\n", 0, section.start()) + 1 if section else 0
+            sources = body[section.end() + 1:] if section else ""
             next_heading = re.search(
                 r"^ {0,3}(?:#{1,2}(?:[ \t]|$)|"
                 r"(?!>|(?:[-+*]|[0-9]+[.)]|#{3,6})(?:[ \t]|$))\S.*\n {0,3}(?:=+|-+)[ \t]*$)",
@@ -194,6 +279,20 @@ def validate(files, mapping):
             elif not fnmatch.filter(files, pattern):
                 errors.append(f"{doc}: no files match {pattern}")
     return errors
+
+
+def current_explanations(base, mapping):
+    entries = iter(git("log", "-z", "--format=%H%x00%b", f"{base}..HEAD").split("\0"))
+    for commit, message in zip(entries, entries):
+        if "Brain-unchanged:" not in message:
+            continue
+        later = git("diff", "--no-renames", "--name-only", "-z", commit, "HEAD").split("\0")
+        for line in message.splitlines():
+            match = re.fullmatch(r"Brain-unchanged: (.+?) \| \S.*", line)
+            if match and match[1] in mapping and not any(
+                fnmatch.fnmatchcase(path, pattern) for path in later if path for pattern in mapping[match[1]]
+            ):
+                yield line
 
 
 def impacted(mapping, changed, messages):
@@ -230,6 +329,8 @@ def main():
     args = parser.parse_args()
     if (args.audit or args.base) and git("rev-parse", "--is-shallow-repository").strip() == "true":
         raise SystemExit("Documentation history checks require a full checkout. Run git fetch --unshallow")
+    if args.base and git("status", "--porcelain", "--untracked-files=normal"):
+        raise SystemExit("Commit changes before checking branch contracts. Use mise run check while editing.")
     files = {f for f in git("ls-files", "-z", "--cached", "--others", "--exclude-standard").split("\0")
              if f and Path(f).is_file()}
     try:
@@ -239,13 +340,15 @@ def main():
     errors = validate(files, mapping)
     if not errors and args.base:
         base = git("merge-base", args.base, "HEAD").strip()
-        changed = set(git("diff", "--no-renames", "--name-only", "-z", base).split("\0"))
-        changed.update(git("ls-files", "-z", "--others", "--exclude-standard").split("\0"))
-        messages = git("log", "--format=%b", f"{base}..HEAD")
+        changed = set(git("diff", "--no-renames", "--name-only", "-z", base, "HEAD").split("\0"))
         changed.discard("")
         previous = {}
         if git("ls-tree", "--name-only", base, "--", "brain/impact.json"):
-            previous = json.loads(git("show", f"{base}:brain/impact.json"))
+            source = f"{base}:brain/impact.json"
+            try:
+                previous = json.loads(git("show", source))
+            except ValueError as error:
+                raise SystemExit(f"{source}: {error}") from None
         combined = dict(mapping)
         if not isinstance(previous, dict):
             raise SystemExit("Invalid base contract map")
@@ -253,6 +356,7 @@ def main():
             if not isinstance(paths, list) or not all(isinstance(p, str) for p in paths):
                 raise SystemExit(f"Invalid base contract: {doc}")
             combined[doc] = sorted(set(mapping.get(doc, [])) | set(paths))
+        messages = "\n".join(current_explanations(base, combined))
         errors.extend(impacted(combined, changed, messages))
     if errors:
         raise SystemExit("\n".join(errors))
