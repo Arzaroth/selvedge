@@ -28,7 +28,19 @@ shared template and update the private pins before publishing the branch.
 security issues. It also lists source changes since each mapped page was edited.
 Review those candidates against the tests before changing the documentation.
 
+## PR comparison
+
+The read-only evidence job runs on relevant changes, including drafts.
+The workload is **500,000 update version comparisons**.
+This library has no visual surface.
+Both revisions run with the same driver. After warm-up, eleven alternating
+runs per revision give median and p95 elapsed time and peak resident memory.
+Use the CI summary and the bot's `ci-comparison` artifact for investigation.
+These measurements neither approve changes nor trigger OCR.
+
 ## Sources
+
+- [Workflow](../../.github/workflows/evidence.yml), [paired measurements](../../.repo/evidence.py) and [workload](../../.repo/scenario.py)
 
 [Gate](../../mise-tasks/gate), [project tests](../../.repo/test),
 [coverage](../../.repo/coverage), [security workflow](../../.github/workflows/baseline.yml),
