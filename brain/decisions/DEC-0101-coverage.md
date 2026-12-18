@@ -6,7 +6,7 @@
 
 **Who** The maintainer set the shared 98% target. The original selector of the project threshold is unknown.
 
-**When** unknown
+**When** 2026-12-16
 
 **What** Enforce 88% Rust line coverage on Linux. The project targets 98% line coverage.
 
@@ -16,6 +16,6 @@
 
 **Tests** `.repo/test` `.github/workflows/ci.yml`
 
-**Evidence** The [project checks](../architecture/testing.md) describe the gate. The enforcement file was last edited in b9e083a 2026-12-16 at the time of this inventory.
+**Evidence** The [project checks](../architecture/testing.md) describe the gate. 29e3222 introduced the 88% floor on 2026-12-16 under the subject "enforce measured Linux workspace coverage", which suggests a measurement but records none. The enforcement file was last edited in b9e083a 2026-12-16 at the time of this inventory.
 
 **Revisit** After measuring a sustained improvement or changing which code the coverage tool instruments.
