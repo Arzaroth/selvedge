@@ -1,6 +1,11 @@
 # Selvedge
 
 Start at [brain/BRAIN.md](brain/BRAIN.md) and follow the relevant topic.
+Use `mise run why -- <path-or-symbol>` before changing a rule. Record who
+decided what, when, where and why in the [register](brain/decisions/INDEX.md).
+Distinguish agent defaults from user requirements. Use an ADR for architecture
+or costly reversals. Follow the [brain skill](.claude/skills/brain/SKILL.md)
+and run `python3 .repo/decisions.py index` before committing.
 
 ## Contracts
 
@@ -21,8 +26,8 @@ Windows and macOS and review the caller fixtures before changing public APIs.
 - Run `mise run check` while editing and `mise run gate` on committed work.
   The Linux Rust coverage floor is 88% on the way to 98%.
   Use `mise run audit` for full history, dependency and documentation checks.
-- Use [feature-treatment](.claude/skills/feature-treatment/SKILL.md) for OCR
-  before automatic PR review. Coordinate the shared slot and batch fixes.
+- Use [feature-treatment](.claude/skills/feature-treatment/SKILL.md) for hosted OCR.
+  Stop after the initial review and one delta review. Coordinate the shared slot and batch fixes.
   Only push to origin. Use [release](.claude/skills/release/SKILL.md) for releases.
 
 Tags are the distribution artifact. Check downstream project pins and release
