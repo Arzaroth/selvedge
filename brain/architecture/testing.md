@@ -33,6 +33,11 @@ Review those candidates against the tests before changing the documentation.
 The read-only evidence job runs on relevant changes, including drafts.
 The workload is **500,000 update version comparisons**.
 This library has no visual surface.
+The driver compares the unique merge base with the PR head. The artifact keeps
+the original base and head IDs and records the merge base as `measured_base`.
+Each timed sample has 60 seconds before the driver stops its process group.
+This Rust workload runs without Node.
+
 Both revisions run with the same driver. After warm-up, eleven alternating
 runs per revision give median and p95 elapsed time and peak resident memory.
 Use the CI summary and the bot's `ci-comparison` artifact for investigation.
