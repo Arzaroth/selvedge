@@ -9,6 +9,9 @@ that targets `master` on `origin`, run
 `BASE_REF=origin/master mise run gate`. Run the default and feature-free suites. Clippy also checks updater without the default TLS provider. Leave Windows and macOS checks to the respective CI hosts. Linux CI enforces at least 88% Rust line coverage across the workspace. Raise the floor toward 98% as coverage improves.
 
 The gate fails if the branch has no commits beyond the comparison base.
+It also fails if the branch exceeds a file limit in
+[reviewers.json](../../.repo/reviewers.json). See
+[DEC-20261222-e3379f](../decisions/DEC-20261222-e3379f-reviewer-file-limits.md).
 On a fork, fetch the upstream target and set `BASE_REF` to that ref.
 For a full scan without a branch diff, use `mise run audit`.
 
