@@ -9,6 +9,10 @@ a tag its callers move onto deliberately. TailGauge, TokenGauge, remuda and wyrm
 
 ## [Unreleased]
 
+### Added
+
+- The README now features the Selvedge logo.
+
 ## [0.21.0] - 2026-12-13
 
 ### Removed

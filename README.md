@@ -1,4 +1,4 @@
-# selvedge
+# <img src="logo.svg" alt="selvedge" width="360">
 
 The self-finished edge of a piece of cloth is the bit that stops it
 unravelling. This is the same idea for a desktop widget that ships as a binary
