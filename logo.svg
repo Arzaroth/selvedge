@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 576 120" role="img" aria-label="selvedge">
+  <style>
+    .type { fill: #14294d }
+    .fold { fill: #223f6e }
+    .face { fill: #365f99 }
+    @media (prefers-color-scheme: dark) {
+      .type { fill: #f4efe3 }
+      .fold { fill: #3866a1 }
+      .face { fill: #5485c0 }
+    }
+  </style>
+  <g>
+    <g id="fold">
+      <path class="fold" d="M13 37 31 13Q36 6 46 6H114L94 36H42L11 44Z"/>
+      <path d="M41 14H101" stroke="#e8b24c" stroke-width="3" stroke-dasharray="7 5"/>
+    </g>
+    <use xlink:href="#fold" transform="rotate(180 60 60)"/>
+    <clipPath id="band">
+      <path d="M13 37Q18 30 35 30L98 59C109 64 114 74 107 83Q102 90 85 90L22 61C11 56 6 46 13 37Z"/>
+    </clipPath>
+    <g clip-path="url(#band)">
+      <path class="face" d="M0 30H120V90H0Z"/>
+      <path d="M0 32.4 120 87.6" stroke="#f4efe3" stroke-width="15"/>
+      <path d="M0 32.4 120 87.6" stroke="#c92f33" stroke-width="5"/>
+    </g>
+  </g>
+  <g class="type" fill-rule="evenodd">
+    <path transform="translate(134 32)" d="M44 6 38 16Q30 11 22 11C13 11 12 17 20 19L31 22C42 25 46 30 46 38C46 49 37 56 23 56Q9 56 0 48L7 38Q15 44 24 44C34 44 35 38 27 36L15 33Q1 29 1 17C1 7 10 0 23 0Q35 0 44 6Z"/>
+    <path id="e" transform="translate(186 32)" d="M53 33H16C18 45 34 47 43 38L51 47Q43 56 28 56C11 56 0 44 0 28S12 0 27 0C45 0 55 13 53 33ZM16 23H38C37 9 18 9 16 23Z"/>
+    <path d="M248 12H264V86H248Z"/>
+    <path d="M270 34H287L299 69 311 34H328L307 86H291Z"/>
+    <use xlink:href="#e" x="143"/>
+    <path transform="translate(388 32)" d="M56-20V54H41V48Q35 56 24 56C10 56 0 44 0 28S10 0 24 0Q34 0 40 7V-20ZM16 28C16 47 41 47 41 28S16 9 16 28Z"/>
+    <path transform="translate(453 32)" d="M56 2V49C56 75 29 83 4 70L9 58C24 66 41 66 41 50V45Q35 53 24 53C10 53 0 42 0 27S10 0 24 0Q35 0 41 8V2ZM16 27C16 44 41 44 41 27S16 9 16 27Z"/>
+    <use xlink:href="#e" x="331"/>
+  </g>
+</svg>
